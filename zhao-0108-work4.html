@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="萌宠星球宠物用品商城，为每一只毛孩子准备温柔又实用的小惊喜。">
+  <title>萌宠星球 · PET PLANET</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 个性化补充样式：老师提供的 style.css 保持原样并继续引用 */
+    :root{--forest:#285d43;--leaf:#287b5b;--mint:#e8f3eb;--peach:#fff0e8;--cream:#fffaf0;--ink:#263b31;--muted:#809087;--gold:#f3d98f}
+    html{scroll-behavior:smooth}
+    body{background:radial-gradient(circle at 8% 5%,#eaf5ea 0,transparent 23%),radial-gradient(circle at 94% 28%,#fff0e7 0,transparent 24%),#f5f8f4}
+    .page{max-width:1160px}
+    .topbar{height:78px}
+    .brand{letter-spacing:.3px}.brand small{font-weight:700}
+    .brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:8px;border-radius:13px;background:#e6f2e8;vertical-align:middle;font-size:22px}
+    .top-note{font-size:12px}
+    .cart-link{border:1px solid #dcebe0;transition:transform .2s,background .2s}
+    .cart-link:hover{transform:translateY(-2px);background:#dcefe3}
+    .cart-count{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:20px;background:#287b5b;color:#fff;font-size:11px;font-weight:800}
+    .hero{position:relative;overflow:hidden;min-height:220px;padding:34px 40px;background:linear-gradient(112deg,#dcefe3 0%,#f4f3e3 56%,#ffe9dc 100%);box-shadow:0 12px 30px #315d430c}
+    .hero:before{content:'🐾';position:absolute;right:28%;bottom:-35px;font-size:125px;opacity:.07;transform:rotate(-25deg)}
+    .hero:after{content:'✦';position:absolute;right:5%;top:14px;color:#fff;font-size:48px;opacity:.7}
+    .hero-copy{position:relative;z-index:1;max-width:650px}
+    .eyebrow{font-size:11px;letter-spacing:2.5px}
+    .hero h1{font-size:clamp(26px,4vw,36px);letter-spacing:1px}
+    .hero-text{max-width:520px;font-size:13px}
+    .hero-icon{position:relative;z-index:1;padding-right:22px;font-size:82px;filter:drop-shadow(0 9px 8px #315d4320);animation:floaty 3.5s ease-in-out infinite}
+    @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+    .hero-link{box-shadow:0 6px 15px #287b5b24;transition:transform .2s,box-shadow .2s}
+    .hero-link:hover{transform:translateY(-2px);box-shadow:0 9px 18px #287b5b30}
+    .little-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+    .emoji-parade{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(8px,2vw,20px);margin:15px 0 2px;padding:12px 14px;border:1px solid #e8efe8;border-radius:15px;background:#ffffffb8;box-shadow:0 5px 18px #244c3607;font-size:clamp(19px,2.7vw,27px);letter-spacing:1px}
+    .emoji-parade .separator{color:#c4d5c7;font-size:15px}
+    .little-perks span{padding:6px 10px;border:1px solid #ffffffad;border-radius:20px;background:#ffffff80;color:#52705c;font-size:11px}
+    .clock-order-grid{grid-template-columns:.83fr 1.17fr;gap:18px}
+    .panel{border-color:#e5eee7;box-shadow:0 9px 28px #244c360b}
+    .panel-title{display:flex;align-items:center;gap:8px}
+    .panel-title .emoji{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#edf6ef;font-size:18px}
+    .subline{margin:-5px 0 10px;color:#91a097;font-size:11px}
+    .clock{border-color:#e8f0e9;background:radial-gradient(circle,#fff 0%,#f8fbf8 70%,#edf5ef);box-shadow:0 8px 24px #26553916,inset 0 0 0 2px #b6cfbc}
+    .clock:after{content:'PET TIME';position:absolute;left:0;right:0;top:57%;text-align:center;color:#b0c0b4;font-size:8px;font-weight:800;letter-spacing:2px}
+    .digital{font-variant-numeric:tabular-nums;letter-spacing:2px}
+    .date{font-size:12px}
+    .time-rule{border:1px solid #e3eee5;line-height:1.8}
+    .time-rule strong{color:#285d43}
+    .promo-status{margin-top:9px;padding:9px 11px;border-radius:10px;background:#fff7e8;color:#8d6a2f;font-size:11px;text-align:center;line-height:1.6}
+    .promo-status.active{background:#eaf6ed;color:#2d754f}
+    .cart-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .cart-empty{display:flex;align-items:center;justify-content:center;gap:10px;min-height:90px;color:#91a097;text-align:center}
+    .cart-empty .empty-emoji{font-size:30px}
+    .cart-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+    .cart-row .cart-product{display:flex;align-items:center;gap:8px;min-width:0}
+    .cart-row .cart-product span:first-child{font-size:20px}
+    .cart-row .cart-product p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cart-row .cart-qty{white-space:nowrap;color:#6c8072;font-size:11px}
+    .cart-row input{font-size:10px}
+    .summary{margin-top:8px;background:linear-gradient(135deg,#f7faf7,#fffaf5)}
+    .summary .discount-line b{color:#d47b50}
+    .checkout-btn{box-shadow:0 6px 14px #287b5b20;transition:transform .2s,box-shadow .2s}
+    .checkout-btn:hover{transform:translateY(-1px);box-shadow:0 8px 17px #287b5b2a}
+    .message{line-height:1.6}
+    .goods-heading{margin-top:34px}
+    .goods-heading h2{font-size:22px}
+    .heading-kicker{color:#8ba093;font-size:10px;letter-spacing:2px;font-weight:700}
+    .goods-grid{gap:18px}
+    .goods-card{position:relative;overflow:hidden;border-color:#e6eee7;transition:transform .22s,box-shadow .22s}
+    .goods-card:hover{transform:translateY(-5px);box-shadow:0 13px 28px #244c3615}
+    .goods-picture{height:190px;background:radial-gradient(circle at 50% 44%,#fffdf8 0%,#f1f7ef 70%,#e8f2e9 100%);font-size:82px}
+    .goods-picture:after{content:'✦';position:absolute;right:18px;bottom:10px;color:#d9e8d9;font-size:25px}
+    .goods-picture .goods-emoji{position:relative;z-index:1;display:grid;place-items:center;width:125px;height:125px;border-radius:40px;background:#ffffffa8;box-shadow:0 9px 24px #315d4310;transform:rotate(-4deg)}
+    .goods-picture i{z-index:2;box-shadow:0 3px 9px #244c3610}
+    .goods-card h3{font-size:16px}
+    .goods-desc{min-height:36px;line-height:1.7}
+    .goods-meta{display:flex;align-items:center;justify-content:space-between;margin:7px 2px 2px;color:#95a197;font-size:10px}
+    .goods-price{font-size:22px}
+    .goods-card .add-btn{width:100%;border:0;border-radius:9px;padding:11px;background:#287b5b;color:#fff;font-size:13px;cursor:pointer;transition:background .2s,transform .2s}
+    .goods-card .add-btn:hover{background:#1c6548;transform:translateY(-1px)}
+    .goods-card .add-btn:active{transform:scale(.98)}
+    .rules{padding:20px;background:#fff;border:1px solid #e5eee7;border-radius:18px;box-shadow:0 7px 22px #244c3608}
+    .rules h2{display:flex;align-items:center;gap:8px}
+    .rules-grid{grid-template-columns:repeat(3,1fr)}
+    .rules-grid div{border:1px solid #eaf1eb;background:linear-gradient(145deg,#f6faf6,#fffaf5)}
+    .rules-grid b{font-size:12px}
+    .rules-grid p{font-size:11px;line-height:1.7}
+    .note{padding:10px 12px;border-radius:10px;background:#fafbf8}
+    .footer{padding-top:27px;line-height:2}
+    .footer strong{color:#64836d}
+    .paw-trail{margin:8px 0 0;text-align:center;letter-spacing:8px;opacity:.55}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0b98f;outline-offset:3px}
+    @media(max-width:800px){.clock-order-grid{grid-template-columns:1fr}.hero{min-height:195px}.goods-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.topbar{gap:8px}.brand{font-size:19px}.brand-mark{width:32px;height:32px;font-size:19px}.hero{padding:22px;min-height:180px}.hero-icon{font-size:52px;padding:0}.hero h1{font-size:25px}.hero-text{font-size:12px}.little-perks{gap:5px}.little-perks span{font-size:10px;padding:5px 8px}.goods-grid{grid-template-columns:1fr}.goods-picture{height:180px}.rules{padding:16px}.rules-grid{grid-template-columns:1fr}.cart-row{grid-template-columns:minmax(0,1fr) auto}.cart-row input{grid-column:2;grid-row:1}.cart-row .cart-qty{grid-column:1;grid-row:2;padding-left:28px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">🐾</span>萌宠星球<small>PET PLANET · HAPPY PETS</small></div>
+      <div class="top-note">把喜欢的，都送给毛孩子 💚</div>
+      <a class="cart-link" href="#cart">🛒 我的购物车 <span class="cart-count" id="cartCount">0</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">WELCOME TO PET PLANET · NO.08</p>
+          <h1>给毛孩子的快乐补给站！</h1>
+          <p class="hero-text">从美味口粮到趣味玩具，每一份小礼物都藏着大大的爱。今天也要和你的毛孩子一起，元气满满！</p>
+          <a class="hero-link" href="#goods">🐾 逛逛萌宠好物</a>
+          <div class="little-perks"><span>🐶 精选好物</span><span>🐱 暖心陪伴</span><span>🎁 限时优惠</span></div>
+        </div>
+        <div class="hero-icon" aria-hidden="true">🐶🐱</div>
+      </section>
+
+      <div class="emoji-parade" aria-label="宠物主题表情装饰"><span>🐶 🐱 🐭 🐹 🐰 🐦 🐠 🐾</span><span class="separator">✦</span><span>🦴 🥣 🧶 🧸 🛁 🐕 🐈</span></div>
+
+      <section class="clock-order-grid" aria-label="当前时间和购物车结算">
+        <div class="panel">
+          <h2 class="panel-title"><span class="emoji">🕒</span> 萌宠时光钟</h2>
+          <p class="subline">实时读取电脑本地时间 · 每秒更新</p>
+          <div class="clock" aria-label="模拟时钟">
+            <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+            <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+            <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+            <i class="hand hour" id="hourHand"></i><i class="hand minute" id="minuteHand"></i><i class="hand second" id="secondHand"></i><i class="pin"></i>
+          </div>
+          <div class="digital" id="digitalTime" aria-live="off">00:00:00</div>
+          <div class="date" id="todayDate">正在读取日期…</div>
+          <div class="time-rule">⏰ 今日专属优惠：<strong>09:00–12:00 减 ¥5</strong><br>🌙 <strong>19:00–22:00 减 ¥4</strong></div>
+          <div class="promo-status" id="promoStatus">正在判断当前优惠时段…</div>
+        </div>
+
+        <div class="panel" id="cart">
+          <div class="cart-panel-heading">
+            <h2 class="panel-title"><span class="emoji">🛍️</span> 我的购物车</h2>
+            <span class="subline" style="margin:0">已选 <strong id="cartKinds">0</strong> 种好物</span>
+          </div>
+          <div class="cart-items" id="cartItems" aria-live="polite">
+            <div class="cart-empty"><span class="empty-emoji">🧺</span><span>购物车还是空空的，快去挑选喜欢的好物吧！</span></div>
+          </div>
+          <div class="summary" aria-live="polite">
+            <div><p>商品总额</p><b id="subtotal">¥0.00</b></div>
+            <div><p>配送费用</p><b id="shipping">¥0.00</b></div>
+            <div class="discount-line"><p>满额立减</p><b id="fullDiscount">-¥0.00</b></div>
+            <div class="discount-line"><p>时段优惠</p><b id="timeDiscount">-¥0.00</b></div>
+            <div class="pay-total"><p>🎉 最终应付</p><b id="payTotal">¥0.00</b></div>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn" type="button">🎀 模拟结算</button>
+          <p class="message" id="message" role="status">加入商品后，系统会自动计算优惠金额。</p>
+        </div>
+      </section>
+
+      <section id="goods">
+        <div class="goods-heading">
+          <div><div class="heading-kicker">PICKED WITH LOVE · 精选推荐</div><h2>🐾 今日爪印好物</h2><p>三件实用小宝贝，让每一天都充满惊喜！</p></div>
+          <span style="color:#91a095;font-size:12px">✨ 本店精选 3 款</span>
+        </div>
+        <div class="goods-grid" id="goodsGrid"></div>
+      </section>
+
+      <section class="rules">
+        <h2>🎁 萌宠星球 · 优惠小贴士</h2>
+        <div class="rules-grid">
+          <div><b>🌱 轻松购 · 不足 ¥59</b><p>商品总额不足 59 元，按原价结算，不收配送费。</p></div>
+          <div><b>🚚 满额配送 · ¥59–¥98.99</b><p>商品总额达到 59 元但不足 99 元，加收 6 元配送费。</p></div>
+          <div><b>🎉 星球礼遇 · 满 ¥99</b><p>商品总额达到 99 元及以上，立减 10 元，不收配送费。</p></div>
+        </div>
+        <p class="note">💡 结算公式：最终应付金额 = 商品总额 + 配送费 − 金额优惠 − 时间优惠。时间优惠按照电脑本地时间自动判断；本网页仅用于课程作业演示，不连接真实支付系统。</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>🐶 萌宠星球 PET PLANET</strong><br>
+      用心挑选每一件好物，陪伴每一个可爱的你。<br>
+      <span>NO.08 · HAVE A PAWSOME DAY!</span>
+      <div class="paw-trail" aria-hidden="true">🐾　🐾　🐾　🐾　🐾</div>
+    </footer>
+  </div>
+
+  <script>
+    // 商品数组：商城中展示的三种宠物用品
+    const goods = [
+      { id: 1, name: '汪星人全价狗粮', desc: '营养均衡的日常主粮，陪伴狗狗健康成长。', price: 68, emoji: '🐶🥣', tag: '营养主食', detail: '每日所需营养' },
+      { id: 2, name: '喵星人冻干零食', desc: '香香脆脆的小零食，给猫咪加一点快乐。', price: 32, emoji: '🐱🐟', tag: '人气零食', detail: '喵咪快乐加倍' },
+      { id: 3, name: '毛孩子互动玩具', desc: '有趣又耐玩的互动小玩具，主人陪玩更开心。', price: 29, emoji: '🧶🧸', tag: '趣味玩具', detail: '一起玩耍吧' }
+    ];
+
+    // 购物车数组：保存商品编号和购买数量
+    let cart = [];
+
+    // 使用循环把商品数组显示到页面
+    function renderGoods() {
+      const goodsGrid = document.getElementById('goodsGrid');
+      let html = '';
+      goods.forEach(function (good) {
+        html += `
+          <article class="goods-card">
+            <div class="goods-picture">
+              <i>${good.tag}</i>
+              <span class="goods-emoji" aria-label="${good.name}">${good.emoji}</span>
+            </div>
+            <h3>${good.name}</h3>
+            <p class="goods-desc">${good.desc}</p>
+            <div class="goods-meta"><span>💚 ${good.detail}</span><span>星球精选</span></div>
+            <div class="goods-price">¥${good.price.toFixed(2)}</div>
+            <button class="add-btn" type="button" data-id="${good.id}">🛒 加入购物车</button>
+          </article>`;
+      });
+      goodsGrid.innerHTML = html;
+    }
+
+    // 点击“加入购物车”，增加商品数量
+    document.getElementById('goodsGrid').addEventListener('click', function (event) {
+      const button = event.target.closest('.add-btn');
+      if (!button) return;
+      const id = Number(button.dataset.id);
+      const found = cart.find(function (item) { return item.id === id; });
+      if (found) {
+        found.quantity += 1;
+      } else {
+        cart.push({ id: id, quantity: 1 });
+      }
+      renderCart();
+      const good = goods.find(function (item) { return item.id === id; });
+      document.getElementById('message').textContent = `✨ 已将「${good.name}」放进购物车啦！`;
+    });
+
+    // 移除按钮：每点击一次，数量减少 1；数量为 0 时删除该商品
+    function removeFromCart(id) {
+      const found = cart.find(function (item) { return item.id === id; });
+      if (found) {
+        found.quantity -= 1;
+        if (found.quantity <= 0) {
+          cart = cart.filter(function (item) { return item.id !== id; });
+        }
+      }
+      renderCart();
+      document.getElementById('message').textContent = '🧹 已移除一件商品，金额已重新计算。';
+    }
+
+    // 根据当前购物车重新计算商品金额、配送费和两类优惠
+    function calculateTotal() {
+      let subtotal = 0;
+      let totalQuantity = 0;
+      for (let i = 0; i < cart.length; i++) {
+        const good = goods.find(function (item) { return item.id === cart[i].id; });
+        if (good) {
+          subtotal += good.price * cart[i].quantity;
+          totalQuantity += cart[i].quantity;
+        }
+      }
+
+      let shipping = 0;
+      let fullDiscount = 0;
+      if (subtotal >= 99) {
+        fullDiscount = 10;
+      } else if (subtotal >= 59 && subtotal < 99) {
+        shipping = 6;
+      } else {
+        shipping = 0;
+      }
+
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      let timeDiscount = 0;
+      if (subtotal > 0 && currentMinutes >= 9 * 60 && currentMinutes < 12 * 60) {
+        timeDiscount = 5;
+      } else if (subtotal > 0 && currentMinutes >= 19 * 60 && currentMinutes < 22 * 60) {
+        timeDiscount = 4;
+      }
+
+      const payable = Math.max(0, subtotal + shipping - fullDiscount - timeDiscount);
+      return { subtotal, shipping, fullDiscount, timeDiscount, payable, totalQuantity };
+    }
+
+    // 更新购物车内容及金额
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const cartKinds = document.getElementById('cartKinds');
+      const result = calculateTotal();
+      cartCount.textContent = result.totalQuantity;
+      cartKinds.textContent = cart.length;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="cart-empty"><span class="empty-emoji">🧺</span><span>购物车还是空空的，快去挑选喜欢的好物吧！</span></div>';
+      } else {
+        let html = '';
+        cart.forEach(function (item) {
+          const good = goods.find(function (product) { return product.id === item.id; });
+          if (good) {
+            html += `
+              <div class="cart-row">
+                <div class="cart-product"><span>${good.emoji}</span><p>${good.name}</p></div>
+                <b class="cart-qty">× ${item.quantity}　¥${(good.price * item.quantity).toFixed(2)}</b>
+                <input type="button" value="移除一个" aria-label="移除一件${good.name}" data-remove="${good.id}">
+              </div>`;
+          }
+        });
+        cartItems.innerHTML = html;
+      }
+
+      document.getElementById('subtotal').textContent = `¥${result.subtotal.toFixed(2)}`;
+      document.getElementById('shipping').textContent = `¥${result.shipping.toFixed(2)}`;
+      document.getElementById('fullDiscount').textContent = `-¥${result.fullDiscount.toFixed(2)}`;
+      document.getElementById('timeDiscount').textContent = `-¥${result.timeDiscount.toFixed(2)}`;
+      document.getElementById('payTotal').textContent = `¥${result.payable.toFixed(2)}`;
+    }
+
+    // 购物车中的移除按钮使用事件委托
+    document.getElementById('cartItems').addEventListener('click', function (event) {
+      const button = event.target.closest('[data-remove]');
+      if (button) removeFromCart(Number(button.dataset.remove));
+    });
+
+    // 使用 Date 对象获取电脑本地时间，并让模拟时钟每秒转动
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const milliseconds = now.getMilliseconds();
+
+      const hourAngle = ((hours % 12) + minutes / 60) * 30;
+      const minuteAngle = (minutes + seconds / 60) * 6;
+      const secondAngle = (seconds + milliseconds / 1000) * 6;
+
+      document.getElementById('hourHand').style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
+      document.getElementById('minuteHand').style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
+      document.getElementById('secondHand').style.transform = `translateX(-50%) rotate(${secondAngle}deg)`;
+
+      const pad = function (number) { return String(number).padStart(2, '0'); };
+      document.getElementById('digitalTime').textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+      document.getElementById('todayDate').textContent = now.toLocaleDateString('zh-CN', {
+        year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+      });
+
+      const currentMinutes = hours * 60 + minutes;
+      const promoStatus = document.getElementById('promoStatus');
+      if (currentMinutes >= 9 * 60 && currentMinutes < 12 * 60) {
+        promoStatus.textContent = '🎉 早间宠爱时段进行中！购物满任意金额，时间优惠减 ¥5';
+        promoStatus.classList.add('active');
+      } else if (currentMinutes >= 19 * 60 && currentMinutes < 22 * 60) {
+        promoStatus.textContent = '🌙 夜间宠爱时段进行中！购物满任意金额，时间优惠减 ¥4';
+        promoStatus.classList.add('active');
+      } else {
+        promoStatus.textContent = '🐾 当前为日常时段，记得在 09:00–12:00 或 19:00–22:00 来领优惠哦！';
+        promoStatus.classList.remove('active');
+      }
+
+      // 时间发生变化时，也同步刷新购物车的时间优惠金额
+      renderCart();
+    }
+
+    // 模拟结算：只展示计算结果，不进行真实支付
+    document.getElementById('checkoutBtn').addEventListener('click', function () {
+      const result = calculateTotal();
+      const message = document.getElementById('message');
+      if (result.totalQuantity === 0) {
+        message.textContent = '🧺 购物车还是空的，先挑选几件萌宠好物吧！';
+      } else {
+        message.textContent = `🎊 模拟结算成功！共 ${result.totalQuantity} 件商品，应付 ¥${result.payable.toFixed(2)}。感谢光临萌宠星球！`;
+      }
+    });
+
+    // 页面启动：先显示商品、更新购物车和时钟，再每秒执行一次
+    renderGoods();
+    renderCart();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
